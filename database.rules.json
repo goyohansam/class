@@ -1,0 +1,15 @@
+{
+  "rules": {
+    "classHub": {
+      "menus": {
+        ".read": true,
+        ".write": "auth != null && root.child('classHub/admins').child(auth.uid).val() === true"
+      },
+      "admins": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid"
+        }
+      }
+    }
+  }
+}
